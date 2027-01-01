@@ -1,0 +1,207 @@
+/* HOW TO CHANGE THE LOOK
+   Purple: #6c4ce0   Dark purple (top bar): #2e1f6b
+   Yellow: #ffb703   Page background: #f1effb
+   Use "find and replace" to change a colour everywhere.
+   Phone design is at the bottom. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Nunito, "Segoe UI", sans-serif;
+  background: #f1effb;
+  color: #221c3a;
+  line-height: 1.5;
+}
+header {
+  background: #2e1f6b;
+  color: #fff;
+  padding: 10px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 4px solid #ffb703;
+}
+nav,
+.layout {
+  max-width: 940px;
+  margin: auto;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+nav a:hover,
+nav a.active {
+  background: #ffb703;
+  color: #221c3a;
+}
+.logo {
+  font-family: "Baloo 2", cursive;
+  font-size: 26px;
+  margin-right: auto;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  padding: 20px 12px;
+  align-items: start;
+}
+.layout.single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
+}
+.box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 0 #ddd8f3;
+}
+h2,
+h3 {
+  font-family: "Baloo 2", cursive;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border: 2px solid #e4e0f5;
+  border-radius: 14px;
+  font: inherit;
+  background: #faf9ff;
+  resize: vertical;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6c4ce0;
+}
+button {
+  background: #6c4ce0;
+  color: #fff;
+  border: 2px solid #6c4ce0;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.1);
+}
+button.light {
+  background: #fff;
+  color: #6c4ce0;
+  border-color: #d9d2f7;
+}
+button.liked {
+  background: #ffe3ea;
+  color: #d6245a;
+  border-color: #ffe3ea;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 20px "Baloo 2",
+    cursive;
+  color: #221c3a;
+}
+.name {
+  color: #221c3a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.small {
+  color: #6f6890;
+  font-size: 13px;
+}
+.text {
+  margin: 12px 0;
+  font-size: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comment {
+  background: #f5f3fd;
+  border-radius: 12px;
+  padding: 7px 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.cover {
+  height: 100px;
+  margin: -18px -18px 12px;
+  border-radius: 18px 18px 0 0;
+  background: #6c4ce0 radial-gradient(#ffb703 3px, transparent 4px) 0 0 / 26px
+    26px;
+}
+.error {
+  color: #b91c1c;
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    display: none;
+  } /* use the People page on phones */
+  input,
+  textarea {
+    font-size: 16px;
+  } /* stops iPhone zooming in */
+  button {
+    min-height: 42px;
+  }
+  .box {
+    padding: 14px;
+  }
+  .cover {
+    margin: -14px -14px 12px;
+  }
+  .logo {
+    width: 100%;
+    font-size: 23px;
+  }
+  nav a {
+    padding: 8px 10px;
+  }
+  form.row input {
+    min-width: 0;
+    flex-basis: 160px;
+  }
+}
